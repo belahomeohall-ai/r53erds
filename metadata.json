@@ -1,0 +1,6 @@
+{
+  "name": "Bela Homeo Hall",
+  "description": "Official website of Bela Homeo Hall (বেলা হোমিও হল), a homeopathic healthcare and consultation centre established in 2025 in Chakbohorom, Ramchandrapur Hat, Chapainawabganj, Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

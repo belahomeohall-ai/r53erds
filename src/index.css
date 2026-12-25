@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-950: #072B1F;
+  --color-brand-900: #0B3C2B;
+  --color-brand-800: #0E4D37;
+  --color-brand-700: #146347;
+  --color-brand-600: #1F7A56;
+  --color-brand-500: #2E9169;
+  --color-brand-200: #C2DEC9;
+  --color-brand-100: #DCECE1;
+  --color-brand-50: #EFF6F2;
+
+  --color-ink: #1E2421;
+  --color-ink-muted: #4D5B53;
+  --color-surface-subtle: #F7FAF8;
+  --color-line: #DCE7E0;
+
+  --font-bn: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", "Hind Siliguri", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  html[lang="bn"] body {
+    font-family: var(--font-bn);
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-sans);
+  }
+
+  html[lang="en"] .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  html[lang="bn"] .font-editorial {
+    font-family: var(--font-bn);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  /* Accessibility: Easy Reading Mode */
+  html.easy-reading body {
+    line-height: 1.85;
+    letter-spacing: 0.015em;
+  }
+
+  html.easy-reading p,
+  html.easy-reading li,
+  html.easy-reading dd {
+    max-width: 68ch;
+  }
+
+  /* Accessibility: High Contrast Mode */
+  html.high-contrast body {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  html.high-contrast.dark body {
+    background-color: #050806;
+    color: #FFFFFF;
+  }
+
+  html.high-contrast a,
+  html.high-contrast button {
+    text-decoration-thickness: 2px;
+  }
+
+  html.high-contrast :is(input, textarea, select) {
+    border-width: 2px;
+  }
+
+  /* Accessibility: Manual Reduced Motion */
+  html.reduce-motion {
+    scroll-behavior: auto;
+  }
+
+  html.reduce-motion *,
+  html.reduce-motion *::before,
+  html.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.print-only,
+.print-only-header {
+  display: none;
+}
+
+/* Branded A4 Print Stylesheet */
+@page {
+  size: A4;
+  margin: 16mm;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  button[aria-label="Back to top"],
+  button[aria-label="উপরে ফিরে যান"] {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+
+  main {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .print-only,
+  .print-only-header {
+    display: block !important;
+    border-bottom: 1px solid #0E4D37;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  article,
+  section {
+    break-inside: avoid;
+  }
+}
